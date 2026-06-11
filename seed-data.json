@@ -1,0 +1,324 @@
+{
+  "description": "Eduface Distribution Framework seed data",
+  "version": "1.0",
+  "categories": [
+    {
+      "id": "A",
+      "label": "Search & AI Discoverability",
+      "color": "#3DBB6B",
+      "position": 0,
+      "budget": 0,
+      "items": [
+        {
+          "name": "SEO",
+          "description": "On-page, technisch en linkbuilding gericht op HE assessment zoektermen",
+          "current_approach": "Elke maandag 3 blogs + 1 thought piece. Onderwerpen gebaseerd op GEO analyse tool. 45% conversie op SEA kliks, €1,30 per sign-up.",
+          "position": 0,
+          "tasks": [
+            { "text": "Interne linkstructuur verbeteren zodat blogposts elkaar versterken", "status": "wekelijks", "owner": "jeroen", "position": 0 },
+            { "text": "Technische SEO monitoring: Core Web Vitals en crawl errors bijhouden", "status": "maandelijks", "owner": "jeroen", "position": 1 },
+            { "text": "Content clusters bouwen rondom pillar pages per hoofdthema", "status": "open", "owner": "jeroen", "position": 2 },
+            { "text": "Schema markup uitbreiden op blogposts en productpaginas", "status": "open", "owner": null, "position": 3 },
+            { "text": "Linkbuilding starten via gastbijdragen in HE publicaties", "status": "open", "owner": "samen", "position": 4 },
+            { "text": "Zoekwoord mapping per pagina bijhouden", "status": "maandelijks", "owner": "jeroen", "position": 5 }
+          ]
+        },
+        {
+          "name": "GEO / AEO",
+          "description": "Zichtbaarheid in ChatGPT, Perplexity, Gemini en Claude voor AI feedback zoekopdrachten",
+          "current_approach": "GEO analyse tool actief om bij te houden welke blogs gebruikt worden als bronnen door AI tools.",
+          "position": 1,
+          "tasks": [
+            { "text": "FAQ secties toevoegen aan strategische paginas", "status": "open", "owner": "jeroen", "position": 0 },
+            { "text": "Brand entity building in externe bronnen en directories", "status": "open", "owner": null, "position": 1 },
+            { "text": "Wekelijks handmatig testen in ChatGPT, Perplexity, Claude, Gemini", "status": "wekelijks", "owner": "jeroen", "position": 2 },
+            { "text": "Citeerbare statistieken inbouwen in blogcontent", "status": "open", "owner": null, "position": 3 },
+            { "text": "Samenwerken met sector media voor externe vermeldingen", "status": "open", "owner": "samen", "position": 4 }
+          ]
+        },
+        {
+          "name": "SEA",
+          "description": "Google Ads op branded en high-intent non-branded zoektermen",
+          "current_approach": "Google Ads actief. 45% conversie op kliks naar gratis account. €1,30 per sign-up.",
+          "position": 2,
+          "tasks": [
+            { "text": "Campagnes splitsen: studenten vs docenten", "status": "open", "owner": "jeroen", "position": 0 },
+            { "text": "UK HE campagne opzetten gericht op DVCs en PVCs", "status": "open", "owner": "samen", "position": 1 },
+            { "text": "Remarketing campagne voor niet-converterende bezoekers", "status": "open", "owner": null, "position": 2 },
+            { "text": "Branded campagne toevoegen", "status": "eenmalig", "owner": "jeroen", "position": 3 },
+            { "text": "Negatieve zoekwoorden lijst maandelijks uitbreiden", "status": "maandelijks", "owner": "jeroen", "position": 4 },
+            { "text": "Conversion value bijhouden per sign-up type", "status": "maandelijks", "owner": "jeroen", "position": 5 }
+          ]
+        }
+      ],
+      "tools": [
+        { "name": "GEO/SEO Tool", "description": "Keyword research, backlink analyse, content gap en technische SEO audit", "price": 99, "note": "Meest complete SEO toolset", "selected": true, "position": 0 },
+        { "name": "Google Search Console", "description": "Indexatiestatus, zoekterm impressies en crawl errors", "price": 0, "note": "Gratis", "selected": true, "position": 1 },
+        { "name": "Google Ads", "description": "Advertentiebudget voor Google Search campagnes", "price": 300, "note": "Advertentiebudget", "selected": true, "position": 2 },
+        { "name": "Replit of Claude Code", "description": "AI coding tool voor scripts en automatisering", "price": 100, "note": "", "selected": true, "position": 3 },
+        { "name": "Figma", "description": "Design tool voor visuals en UI", "price": 20, "note": "", "selected": true, "position": 4 },
+        { "name": "Framer", "description": "Website builder voor eduface.me", "price": 75, "note": "", "selected": true, "position": 5 }
+      ]
+    },
+    {
+      "id": "B",
+      "label": "Outbound Prospecting",
+      "color": "#4A9EE0",
+      "position": 1,
+      "budget": 0,
+      "items": [
+        {
+          "name": "LinkedIn outreach via Lemlist",
+          "description": "Gepersonaliseerde connectieverzoeken naar Senior Learning Technologists als primair ICP",
+          "current_approach": "20 LinkedIn connectieverzoeken per dag via Lemlist. Focus verschoven van DVCs naar Senior Learning Technologists.",
+          "position": 0,
+          "tasks": [
+            { "text": "Sales Navigator ICP filter bijwerken op Learning Technologist en Learning Designer", "status": "eenmalig", "owner": "dante", "position": 0 },
+            { "text": "Connection request notes personaliseren op NSS score per instelling", "status": "wekelijks", "owner": "dante", "position": 1 },
+            { "text": "Post-acceptatie sequence bouwen in Lemlist", "status": "eenmalig", "owner": "dante", "position": 2 },
+            { "text": "LinkedIn profiel Jeroen en Dante optimaliseren als conversiepagina", "status": "eenmalig", "owner": "samen", "position": 3 },
+            { "text": "A/B testen op connection request notes", "status": "maandelijks", "owner": "dante", "position": 4 },
+            { "text": "Reply rate en acceptatiepercentage wekelijks bijhouden", "status": "wekelijks", "owner": "dante", "position": 5 },
+            { "text": "Champion educatie protocol inrichten", "status": "open", "owner": "samen", "position": 6 }
+          ]
+        },
+        {
+          "name": "Email outreach via Lemlist",
+          "description": "Multi-step email sequences gepersonaliseerd op NSS score, instelling en functietitel",
+          "current_approach": "20 follow-up mails per dag via Lemlist. Personalisatie op NSS score.",
+          "position": 1,
+          "tasks": [
+            { "text": "Multi-channel sequentie: LinkedIn dag 1, email dag 4, DM dag 8, email dag 12", "status": "eenmalig", "owner": "dante", "position": 0 },
+            { "text": "Aparte sequences per ICP segment: Learning Technologist vs DVC", "status": "eenmalig", "owner": "dante", "position": 1 },
+            { "text": "Aparte sequences voor UK vs NL", "status": "eenmalig", "owner": "dante", "position": 2 },
+            { "text": "Subjectlines A/B testen per segment (min 100 verzendingen)", "status": "maandelijks", "owner": "dante", "position": 3 },
+            { "text": "Social proof inbouwen in stap 3 van elke sequence", "status": "eenmalig", "owner": "samen", "position": 4 },
+            { "text": "Timing: dinsdag/woensdag ochtend UK HE, geen examenperiodes", "status": "eenmalig", "owner": "dante", "position": 5 },
+            { "text": "Lemlist deliverability bewaken: bounce rate onder 3%", "status": "wekelijks", "owner": "dante", "position": 6 }
+          ]
+        },
+        {
+          "name": "Cold calling",
+          "description": "Warm telefonisch contact als verdiepingsstap na eerdere LinkedIn of email interactie",
+          "current_approach": "Af en toe ingezet, weinig resultaat. Werkt beter als er al eerder contact is geweest.",
+          "position": 2,
+          "tasks": [
+            { "text": "Alleen bellen na minimaal 2 eerdere contactmomenten", "status": "open", "owner": "dante", "position": 0 },
+            { "text": "Voicemail script van max 25 seconden voorbereiden", "status": "eenmalig", "owner": "dante", "position": 1 },
+            { "text": "Video voicemail testen via Loom of Vidyard", "status": "open", "owner": "dante", "position": 2 },
+            { "text": "WhatsApp als warm follow-up in NL context testen", "status": "open", "owner": "dante", "position": 3 },
+            { "text": "Bellen pas opschalen bij consistente reply rate", "status": "open", "owner": "samen", "position": 4 }
+          ]
+        }
+      ],
+      "tools": [
+        { "name": "LinkedIn Sales Navigator Core", "description": "ICP targeting op functietitel en instelling", "price": 99, "note": "Per gebruiker per maand", "selected": true, "position": 0 },
+        { "name": "Lemlist Sales Engagement", "description": "LinkedIn én email outreach sequences", "price": 110, "note": "Per gebruiker per maand", "selected": true, "position": 1 },
+        { "name": "Email enrichment", "description": "Prospect enrichment en ICP kwalificatie", "price": 30, "note": "Growth plan", "selected": true, "position": 2 },
+        { "name": "Alternatief voor AC", "description": "Email warming en deliverability monitoring", "price": 50, "note": "Aanvullend op Lemlist", "selected": false, "position": 3 },
+        { "name": "Close CRM", "description": "CRM voor pipeline en deal management", "price": 19, "note": "", "selected": true, "position": 4 }
+      ]
+    },
+    {
+      "id": "C",
+      "label": "LinkedIn Organic",
+      "color": "#0077B5",
+      "position": 2,
+      "budget": 0,
+      "items": [
+        { "name": "Jeroen als #1 stem over assessment in HE", "description": "", "current_approach": "", "position": 0, "tasks": [] },
+        { "name": "Content machine: één productie vijf distributiemomenten", "description": "", "current_approach": "", "position": 1, "tasks": [] },
+        { "name": "Dagelijkse engagement als warme motor voor outbound", "description": "", "current_approach": "", "position": 2, "tasks": [] },
+        { "name": "Menno en Dante als tweede en derde LinkedIn stem", "description": "", "current_approach": "", "position": 3, "tasks": [] },
+        { "name": "Klant- en partnerstemmen als het sterkste bewijs", "description": "", "current_approach": "", "position": 4, "tasks": [] }
+      ],
+      "tools": [
+        { "name": "Buffer Team", "description": "Multi-kanaal social media scheduling", "price": 24, "note": "Team plan", "selected": true, "position": 0 },
+        { "name": "Canva Pro", "description": "Carrousels en visuele templates voor LinkedIn", "price": 15, "note": "", "selected": true, "position": 1 },
+        { "name": "Taplio", "description": "LinkedIn scheduling en AI contentgeneratie", "price": 39, "note": "", "selected": false, "position": 2 },
+        { "name": "Shield Analytics", "description": "LinkedIn profiel en post analytics", "price": 25, "note": "", "selected": false, "position": 3 }
+      ]
+    },
+    {
+      "id": "D",
+      "label": "Paid Advertising",
+      "color": "#E85D75",
+      "position": 3,
+      "budget": 0,
+      "items": [
+        { "name": "LinkedIn Ads", "description": "", "current_approach": "", "position": 0, "tasks": [] },
+        { "name": "Meta Ads", "description": "", "current_approach": "", "position": 1, "tasks": [] },
+        { "name": "Retargeting ecosysteem + Google Display", "description": "", "current_approach": "", "position": 2, "tasks": [] }
+      ],
+      "tools": [
+        { "name": "Meta Ads Manager", "description": "Meta campagne beheer en lead gen", "price": 150, "note": "Advertentiebudget", "selected": true, "position": 0 },
+        { "name": "Google Display", "description": "Google Display en retargeting campagnes", "price": 150, "note": "Advertentiebudget", "selected": true, "position": 1 },
+        { "name": "LinkedIn Campaign Manager", "description": "LinkedIn Ads beheer", "price": 0, "note": "Gratis", "selected": false, "position": 2 },
+        { "name": "Supermetrics", "description": "Cross-platform ads rapportage", "price": 69, "note": "", "selected": false, "position": 3 }
+      ]
+    },
+    {
+      "id": "E",
+      "label": "Content & Thought Leadership",
+      "color": "#F5A623",
+      "position": 4,
+      "budget": 0,
+      "items": [
+        { "name": "Whitepapers als strategische lead magnets", "description": "", "current_approach": "", "position": 0, "tasks": [] },
+        { "name": "Case studies productiesysteem", "description": "", "current_approach": "", "position": 1, "tasks": [] },
+        { "name": "Competitor comparison content voor sales", "description": "", "current_approach": "", "position": 2, "tasks": [] },
+        { "name": "ROI calculator en interactieve tools", "description": "", "current_approach": "", "position": 3, "tasks": [] }
+      ],
+      "tools": [
+        { "name": "Claude", "description": "AI assistent voor whitepapers en content", "price": 90, "note": "", "selected": true, "position": 0 },
+        { "name": "Outgrow", "description": "Interactieve ROI calculator", "price": 55, "note": "", "selected": false, "position": 1 },
+        { "name": "Notion Plus", "description": "Content kalender en teamdocumentatie", "price": 10, "note": "Per gebruiker", "selected": false, "position": 2 }
+      ]
+    },
+    {
+      "id": "F",
+      "label": "Webinars & Events",
+      "color": "#9B59B6",
+      "position": 5,
+      "budget": 0,
+      "items": [
+        { "name": "Eigen webinar machine", "description": "", "current_approach": "", "position": 0, "tasks": [] },
+        { "name": "Post-webinar conversie sequentie", "description": "", "current_approach": "", "position": 1, "tasks": [] },
+        { "name": "Jisc en partner events", "description": "", "current_approach": "", "position": 2, "tasks": [] },
+        { "name": "Sectorconferenties als thought leader platform", "description": "", "current_approach": "", "position": 3, "tasks": [] }
+      ],
+      "tools": [
+        { "name": "Microsoft Teams/Luma", "description": "Webinar hosting en event registratie", "price": 19, "note": "", "selected": true, "position": 0 },
+        { "name": "ALTC Conferentie", "description": "Association for Learning Technology conferentie UK", "price": 300, "note": "Jaarlijks omgerekend", "selected": true, "position": 1 },
+        { "name": "Jisc Digifest", "description": "Jisc jaarlijkse digitale HE conferentie", "price": 550, "note": "Jaarlijks omgerekend", "selected": true, "position": 2 },
+        { "name": "SURF Onderwijs Innovatie", "description": "SURF sectorconferentie Nederland", "price": 50, "note": "", "selected": true, "position": 3 },
+        { "name": "OEB Conferentie", "description": "Online Educa Berlin – internationale EdTech conferentie", "price": 350, "note": "Jaarlijks omgerekend", "selected": true, "position": 4 }
+      ]
+    },
+    {
+      "id": "G",
+      "label": "PR & Sector Media",
+      "color": "#1ABC9C",
+      "position": 6,
+      "budget": 0,
+      "items": [
+        { "name": "Media relaties en journalist pitching", "description": "", "current_approach": "", "position": 0, "tasks": [] },
+        { "name": "Opiniestukken en sector bijdragen", "description": "", "current_approach": "", "position": 1, "tasks": [] },
+        { "name": "EdTech awards strategie", "description": "", "current_approach": "", "position": 2, "tasks": [] },
+        { "name": "Press release cadans bij mijlpalen", "description": "", "current_approach": "", "position": 3, "tasks": [] }
+      ],
+      "tools": [
+        { "name": "Wonkhe", "description": "Sector media platform voor UK HE beleidsdiscussies", "price": 200, "note": "", "selected": true, "position": 0 },
+        { "name": "Connectively (HARO)", "description": "Journalist pitch platform", "price": 0, "note": "Gratis", "selected": false, "position": 1 },
+        { "name": "Mention Solo", "description": "Brand mention monitoring", "price": 41, "note": "", "selected": false, "position": 2 }
+      ]
+    },
+    {
+      "id": "H",
+      "label": "Partner & Channel",
+      "color": "#E67E22",
+      "position": 7,
+      "budget": 0,
+      "items": [
+        { "name": "Jisc als actieve business development partner", "description": "", "current_approach": "", "position": 0, "tasks": [] },
+        { "name": "HEAnet en andere frameworks", "description": "", "current_approach": "", "position": 1, "tasks": [] },
+        { "name": "LMS ecosysteem als inbound kanaal", "description": "", "current_approach": "", "position": 2, "tasks": [] },
+        { "name": "HE consultant en adviseur netwerk", "description": "", "current_approach": "", "position": 3, "tasks": [] }
+      ],
+      "tools": [
+        { "name": "Close CRM", "description": "Partner tracking en deal management (al actief)", "price": 0, "note": "Al betaald", "selected": true, "position": 0 },
+        { "name": "Typeform Basic", "description": "Partner intake formulieren", "price": 29, "note": "", "selected": false, "position": 1 },
+        { "name": "PartnerStack Growth", "description": "Partner en referral programma management", "price": 500, "note": "Pas bij 10+ partners", "selected": false, "position": 2 }
+      ]
+    },
+    {
+      "id": "I",
+      "label": "Product Led Growth",
+      "color": "#2ECC71",
+      "position": 8,
+      "budget": 0,
+      "items": [
+        { "name": "Free tier als acquisitie funnel voor docenten", "description": "", "current_approach": "", "position": 0, "tasks": [] },
+        { "name": "Activatiegraad en retentie optimalisatie", "description": "", "current_approach": "", "position": 1, "tasks": [] },
+        { "name": "Cluster detectie naar enterprise outreach", "description": "", "current_approach": "", "position": 2, "tasks": [] },
+        { "name": "In-product virality en netwerk effecten", "description": "", "current_approach": "", "position": 3, "tasks": [] }
+      ],
+      "tools": [
+        { "name": "Mouseflow", "description": "Session recordings en heatmaps", "price": 25, "note": "Starter plan", "selected": true, "position": 0 },
+        { "name": "Mixpanel Starter", "description": "Product analytics en funnel tracking", "price": 0, "note": "Gratis", "selected": false, "position": 1 },
+        { "name": "Intercom Essential", "description": "In-app onboarding berichten", "price": 39, "note": "", "selected": false, "position": 2 }
+      ]
+    },
+    {
+      "id": "J",
+      "label": "Nurture & Email Marketing",
+      "color": "#3498DB",
+      "position": 9,
+      "budget": 0,
+      "items": [
+        { "name": "Post-webinar conversie sequentie", "description": "", "current_approach": "", "position": 0, "tasks": [] },
+        { "name": "Long-term nurture voor koude prospects", "description": "", "current_approach": "", "position": 1, "tasks": [] },
+        { "name": "Klant onboarding en uitbreidingstriggers", "description": "", "current_approach": "", "position": 2, "tasks": [] },
+        { "name": "Newsletter als thought leadership kanaal", "description": "", "current_approach": "", "position": 3, "tasks": [] }
+      ],
+      "tools": [
+        { "name": "Breveo", "description": "Email marketing en nurture automatisering", "price": 49, "note": "", "selected": true, "position": 0 },
+        { "name": "ActiveCampaign Plus", "description": "Email automation en behavioral flows", "price": 49, "note": "Al actief", "selected": false, "position": 1 },
+        { "name": "Beehiiv Scale", "description": "Newsletter platform", "price": 49, "note": "", "selected": false, "position": 2 }
+      ]
+    },
+    {
+      "id": "K",
+      "label": "Review & Directory Listings",
+      "color": "#F39C12",
+      "position": 10,
+      "budget": 0,
+      "items": [
+        { "name": "G2 Capterra en review platforms", "description": "", "current_approach": "", "position": 0, "tasks": [] },
+        { "name": "Jisc supplier directory optimalisatie", "description": "", "current_approach": "", "position": 1, "tasks": [] },
+        { "name": "EdTech directories en analyst listings", "description": "", "current_approach": "", "position": 2, "tasks": [] }
+      ],
+      "tools": [
+        { "name": "G2 Free Listing", "description": "Reviews verzamelen op G2", "price": 0, "note": "Gratis", "selected": true, "position": 0 },
+        { "name": "Capterra Free Listing", "description": "Profiel op Capterra en GetApp", "price": 0, "note": "Gratis", "selected": true, "position": 1 },
+        { "name": "Senja Growth", "description": "Testimonials en reviews verzamelen", "price": 29, "note": "", "selected": false, "position": 2 }
+      ]
+    },
+    {
+      "id": "L",
+      "label": "Community & Referral",
+      "color": "#E74C3C",
+      "position": 11,
+      "budget": 0,
+      "items": [
+        { "name": "Bath Spa als eerste ambassadeur", "description": "", "current_approach": "", "position": 0, "tasks": [] },
+        { "name": "Formeel referral en ambassadeur systeem", "description": "", "current_approach": "", "position": 1, "tasks": [] },
+        { "name": "HE community aanwezigheid", "description": "", "current_approach": "", "position": 2, "tasks": [] },
+        { "name": "Persoonlijk netwerk van Jeroen en Menno", "description": "", "current_approach": "", "position": 3, "tasks": [] }
+      ],
+      "tools": [
+        { "name": "ReferralHero Starter", "description": "Referral programma management", "price": 49, "note": "", "selected": false, "position": 0 },
+        { "name": "Circle Professional", "description": "Online community platform", "price": 89, "note": "", "selected": false, "position": 1 }
+      ]
+    },
+    {
+      "id": "M",
+      "label": "Podcast & YouTube",
+      "color": "#FF6B35",
+      "position": 12,
+      "budget": 0,
+      "items": [
+        { "name": "YouTube productserie hoe Eduface werkt", "description": "", "current_approach": "", "position": 0, "tasks": [] },
+        { "name": "YouTube klant stories", "description": "", "current_approach": "", "position": 1, "tasks": [] },
+        { "name": "Guest appearances op HE podcasts", "description": "", "current_approach": "", "position": 2, "tasks": [] },
+        { "name": "Content cross-platform distributie", "description": "", "current_approach": "", "position": 3, "tasks": [] }
+      ],
+      "tools": [
+        { "name": "Descript Pro", "description": "Video en audio editing met AI transcriptie", "price": 24, "note": "Creator plan", "selected": true, "position": 0 },
+        { "name": "Talking head video productie", "description": "Videograaf/productiebudget voor YouTube klant stories", "price": 1200, "note": "Maandelijks productiebudget", "selected": true, "position": 1 },
+        { "name": "Buzzsprout Unlimited", "description": "Podcast hosting en distributie", "price": 18, "note": "", "selected": false, "position": 2 },
+        { "name": "Opus Clip Pro", "description": "AI video clipping voor Shorts en LinkedIn", "price": 15, "note": "", "selected": false, "position": 3 }
+      ]
+    }
+  ]
+}

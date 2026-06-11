@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Werkbestand — Browser taken Eduface app</title>
+<style>
+  :root {
+    --bg:#0B0F1A; --card:#141927; --item:#0F1320; --line:rgba(255,255,255,.06);
+    --tprimary:#E8EDF5; --tsub:#8B95A1; --tdark:#555E6E;
+    --green:#3DBB6B; --blue:#4A9EE0; --yellow:#F5A623; --purple:#9B59B6; --orange:#E67E22;
+  }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; background:var(--bg); color:var(--tprimary);
+    font-family:Inter,system-ui,-apple-system,sans-serif; line-height:1.5;
+    padding:32px 16px;
+  }
+  .wrap { max-width:780px; margin:0 auto; }
+  h1 { font-size:24px; margin:0 0 4px; }
+  .sub { color:var(--tsub); margin:0 0 24px; font-size:14px; }
+  .progress {
+    display:flex; gap:8px; flex-wrap:wrap; margin-bottom:24px;
+  }
+  .pill {
+    font-size:12px; padding:6px 12px; border-radius:999px;
+    background:var(--item); border:1px solid var(--line); color:var(--tsub);
+  }
+  .pill.done { background:rgba(61,187,107,.12); color:var(--green); border-color:transparent; }
+  .card {
+    background:var(--card); border:1px solid var(--line); border-radius:16px;
+    padding:20px; margin-bottom:16px;
+  }
+  .card h2 { font-size:17px; margin:0 0 4px; display:flex; align-items:center; gap:8px; }
+  .badge { font-size:11px; padding:2px 8px; border-radius:999px; font-weight:600; }
+  .now { background:rgba(245,166,35,.15); color:var(--yellow); }
+  .later { background:rgba(85,94,110,.2); color:var(--tdark); }
+  .card .desc { color:var(--tsub); font-size:13px; margin:0 0 14px; }
+  ul.steps { list-style:none; padding:0; margin:0 0 14px; }
+  ul.steps li { display:flex; gap:10px; align-items:flex-start; padding:5px 0; font-size:14px; }
+  ul.steps input[type=checkbox] { margin-top:3px; width:16px; height:16px; accent-color:var(--green); cursor:pointer; flex-shrink:0; }
+  ul.steps a { color:var(--blue); }
+  ul.steps code { background:var(--item); padding:1px 6px; border-radius:5px; font-size:12px; color:var(--tprimary); }
+  label.field { display:block; margin:10px 0; }
+  label.field span { display:block; font-size:12px; color:var(--tdark); margin-bottom:4px; text-transform:uppercase; letter-spacing:.04em; }
+  input.val {
+    width:100%; background:var(--item); border:1px solid var(--line); border-radius:8px;
+    color:var(--tprimary); padding:9px 11px; font-size:13px; font-family:ui-monospace,monospace;
+  }
+  input.val:focus { outline:none; border-color:rgba(255,255,255,.2); }
+  .envbox {
+    background:var(--item); border:1px solid var(--line); border-radius:12px; padding:16px; margin-top:8px;
+  }
+  pre { margin:0; font-family:ui-monospace,monospace; font-size:13px; color:var(--tprimary); white-space:pre-wrap; word-break:break-all; }
+  button.copy {
+    margin-top:12px; background:var(--green); color:var(--bg); border:none; border-radius:8px;
+    padding:9px 16px; font-size:14px; font-weight:600; cursor:pointer; font-family:inherit;
+  }
+  button.copy:hover { opacity:.9; }
+  .next { font-size:14px; color:var(--tsub); }
+  .next ol { padding-left:20px; }
+  .next code { background:var(--item); padding:1px 6px; border-radius:5px; color:var(--tprimary); }
+  hr { border:none; border-top:1px solid var(--line); margin:24px 0; }
+  .save-note { font-size:12px; color:var(--tdark); margin-top:6px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Werkbestand — Browser taken</h1>
+  <p class="sub">Eduface Distribution Framework app. Vink af en plak de waarden. Je invoer wordt lokaal in deze browser bewaard.</p>
+
+  <div class="progress" id="progress">
+    <span class="pill" data-task="1">Taak 1 — Supabase</span>
+    <span class="pill" data-task="2">Taak 2 — Todoist</span>
+    <span class="pill" data-task="3">Taak 3 — GitHub</span>
+    <span class="pill" data-task="4">Taak 4 — Vercel</span>
+  </div>
+
+  <!-- TAAK 1 -->
+  <div class="card">
+    <h2>1. Supabase project + database <span class="badge now">nu</span></h2>
+    <p class="desc">Database met de juiste tabellen.</p>
+    <ul class="steps">
+      <li><input type="checkbox" data-task="1"> Ga naar <a href="https://supabase.com" target="_blank">supabase.com</a> en log in / maak account</li>
+      <li><input type="checkbox" data-task="1"> New project: naam <code>eduface-app</code>, region EU (Frankfurt)</li>
+      <li><input type="checkbox" data-task="1"> Database password genereren en hieronder plakken</li>
+      <li><input type="checkbox" data-task="1"> Settings → API: Project URL + anon public key plakken</li>
+      <li><input type="checkbox" data-task="1"> SQL Editor → New query: plak <code>supabase/migration.sql</code> → Run (geen errors)</li>
+    </ul>
+    <label class="field"><span>Supabase Project URL</span><input class="val" id="url" placeholder="https://xxxxx.supabase.co"></label>
+    <label class="field"><span>Supabase anon public key</span><input class="val" id="anon" placeholder="eyJhbG..."></label>
+    <label class="field"><span>Database password (bewaren)</span><input class="val" id="dbpw" placeholder="..."></label>
+  </div>
+
+  <!-- TAAK 2 -->
+  <div class="card">
+    <h2>2. Todoist API token <span class="badge now">nu</span></h2>
+    <p class="desc">Zodat de app taken naar Todoist kan syncen.</p>
+    <ul class="steps">
+      <li><input type="checkbox" data-task="2"> <a href="https://app.todoist.com" target="_blank">app.todoist.com</a> → Settings → Integrations → Developer</li>
+      <li><input type="checkbox" data-task="2"> API token kopiëren en hieronder plakken</li>
+    </ul>
+    <label class="field"><span>Todoist API token</span><input class="val" id="todoist" placeholder="..."></label>
+  </div>
+
+  <!-- TAAK 3 -->
+  <div class="card">
+    <h2>3. GitHub repo <span class="badge now">nu</span></h2>
+    <p class="desc">Lege repo om de code naartoe te pushen.</p>
+    <ul class="steps">
+      <li><input type="checkbox" data-task="3"> Ga naar <a href="https://github.com/new" target="_blank">github.com/new</a></li>
+      <li><input type="checkbox" data-task="3"> Naam <code>eduface-app</code>, op Private</li>
+      <li><input type="checkbox" data-task="3"> Géén README/.gitignore/license aanvinken → Create repository</li>
+    </ul>
+    <label class="field"><span>GitHub repo URL</span><input class="val" id="github" placeholder="https://github.com/jouw-naam/eduface-app"></label>
+  </div>
+
+  <!-- TAAK 4 -->
+  <div class="card">
+    <h2>4. Vercel deploy <span class="badge later">na het bouwen</span></h2>
+    <p class="desc">App live zetten. Pas doen nadat de code gepusht is.</p>
+    <ul class="steps">
+      <li><input type="checkbox" data-task="4"> <a href="https://vercel.com" target="_blank">vercel.com</a> → log in met GitHub</li>
+      <li><input type="checkbox" data-task="4"> Add New → Project → repo eduface-app → Import</li>
+      <li><input type="checkbox" data-task="4"> Env vars toevoegen: NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY, TODOIST_API_KEY</li>
+      <li><input type="checkbox" data-task="4"> Deploy</li>
+    </ul>
+    <label class="field"><span>Vercel live URL</span><input class="val" id="vercel" placeholder="https://eduface-app-xxx.vercel.app"></label>
+  </div>
+
+  <hr>
+
+  <!-- ENV GENERATOR -->
+  <div class="card">
+    <h2>Klaar met Taak 1 + 2? Kopieer je .env.local</h2>
+    <p class="desc">Maak het bestand <code>.env.local</code> in de projectmap en plak dit erin (of geef het aan mij).</p>
+    <div class="envbox"><pre id="env"></pre></div>
+    <button class="copy" id="copyBtn">Kopieer .env.local</button>
+  </div>
+
+  <!-- NEXT -->
+  <div class="card next">
+    <h2>Daarna</h2>
+    <ol>
+      <li>Plak de 3 waarden in <code>.env.local</code></li>
+      <li><code>cd ~/Projects/eduface-app && npm run dev</code></li>
+      <li>Open <code>http://localhost:3000</code> → klik "Seed data laden"</li>
+    </ol>
+  </div>
+</div>
+
+<script>
+  // Persistentie via localStorage
+  const KEY = "eduface-werkbestand";
+  const state = JSON.parse(localStorage.getItem(KEY) || "{}");
+
+  function save() { localStorage.setItem(KEY, JSON.stringify(state)); }
+
+  // Inputs
+  const ids = ["url","anon","dbpw","todoist","github","vercel"];
+  ids.forEach(id => {
+    const el = document.getElementById(id);
+    if (state[id]) el.value = state[id];
+    el.addEventListener("input", () => { state[id] = el.value; save(); renderEnv(); });
+  });
+
+  // Checkboxes
+  let cbIndex = 0;
+  document.querySelectorAll('ul.steps input[type=checkbox]').forEach(cb => {
+    const key = "cb" + (cbIndex++);
+    cb.dataset.key = key;
+    if (state[key]) cb.checked = true;
+    cb.addEventListener("change", () => { state[key] = cb.checked; save(); renderProgress(); });
+  });
+
+  function renderProgress() {
+    document.querySelectorAll('.pill').forEach(pill => {
+      const task = pill.dataset.task;
+      const boxes = [...document.querySelectorAll('ul.steps input[type=checkbox][data-task="'+task+'"]')];
+      const allDone = boxes.length > 0 && boxes.every(b => b.checked);
+      pill.classList.toggle("done", allDone);
+    });
+  }
+
+  function renderEnv() {
+    const url = state.url || "";
+    const anon = state.anon || "";
+    const todoist = state.todoist || "";
+    document.getElementById("env").textContent =
+      "NEXT_PUBLIC_SUPABASE_URL=" + url + "\n" +
+      "NEXT_PUBLIC_SUPABASE_ANON_KEY=" + anon + "\n" +
+      "TODOIST_API_KEY=" + todoist;
+  }
+
+  document.getElementById("copyBtn").addEventListener("click", () => {
+    navigator.clipboard.writeText(document.getElementById("env").textContent);
+    const btn = document.getElementById("copyBtn");
+    const t = btn.textContent;
+    btn.textContent = "Gekopieerd ✓";
+    setTimeout(() => btn.textContent = t, 1500);
+  });
+
+  renderProgress();
+  renderEnv();
+</script>
+</body>
+</html>
