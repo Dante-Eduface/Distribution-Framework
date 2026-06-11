@@ -82,6 +82,7 @@ function Dashboard() {
                 <CategoryCard
                   key={c.id}
                   category={c}
+                  active={c.id === selectedId}
                   onClick={() =>
                     setSelectedId((prev) => (prev === c.id ? null : c.id))
                   }

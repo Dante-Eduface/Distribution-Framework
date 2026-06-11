@@ -12,13 +12,15 @@ export default function TaskRow({ task }: { task: Task }) {
 
   return (
     <div
-      className={`group flex items-start gap-2 rounded-lg border border-line px-2.5 py-2 ${
-        done ? "bg-white/[0.01] opacity-60" : "bg-item"
+      className={`group flex items-center gap-2.5 rounded-xl border px-3 py-2 transition-colors ${
+        done
+          ? "border-transparent bg-white/[0.015] opacity-55"
+          : "border-line bg-item hover:border-white/12"
       }`}
     >
-      {/* Status-stip */}
+      {/* Status-accent links */}
       <span
-        className="mt-1.5 h-2 w-2 shrink-0 rounded-full"
+        className="h-7 w-1 shrink-0 rounded-full"
         style={{ backgroundColor: meta.color }}
       />
 
@@ -29,35 +31,46 @@ export default function TaskRow({ task }: { task: Task }) {
           value={task.text}
           onSave={(text) => updateTask(task.id, { text })}
           placeholder="Taakomschrijving"
-          className={`text-sm leading-snug ${done ? "text-tsub line-through" : "text-tprimary"}`}
+          className={`text-[13px] leading-snug ${
+            done ? "text-tsub line-through" : "text-tprimary"
+          }`}
         />
       </div>
 
-      {/* Status dropdown */}
-      <select
-        value={task.status}
-        onChange={(e) =>
-          updateTask(task.id, { status: e.target.value as TaskStatus })
-        }
-        className="shrink-0 cursor-pointer rounded-md border border-line bg-card px-1.5 py-1 text-xs text-tsub outline-none focus:border-white/20"
-        style={{ color: meta.color }}
+      {/* Status pill (select) */}
+      <div
+        className="relative shrink-0 rounded-full"
+        style={{ backgroundColor: `${meta.color}1A` }}
       >
-        {STATUS_ORDER.map((s) => (
-          <option key={s} value={s} className="bg-card text-tprimary">
-            {STATUS_META[s].label}
-          </option>
-        ))}
-      </select>
+        <select
+          value={task.status}
+          onChange={(e) =>
+            updateTask(task.id, { status: e.target.value as TaskStatus })
+          }
+          className="cursor-pointer appearance-none rounded-full bg-transparent py-1 pl-2.5 pr-6 text-[11px] font-semibold outline-none"
+          style={{ color: meta.color }}
+        >
+          {STATUS_ORDER.map((s) => (
+            <option key={s} value={s} className="bg-card text-tprimary">
+              {STATUS_META[s].label}
+            </option>
+          ))}
+        </select>
+        <span
+          className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-[8px]"
+          style={{ color: meta.color }}
+        >
+          ▼
+        </span>
+      </div>
 
-      {/* Eigenaar dropdown */}
+      {/* Eigenaar (select) */}
       <select
         value={task.owner ?? ""}
         onChange={(e) =>
-          updateTask(task.id, {
-            owner: (e.target.value || null) as Owner,
-          })
+          updateTask(task.id, { owner: (e.target.value || null) as Owner })
         }
-        className="shrink-0 cursor-pointer rounded-md border border-line bg-card px-1.5 py-1 text-xs outline-none focus:border-white/20"
+        className="shrink-0 cursor-pointer rounded-lg border border-line bg-card px-2 py-1 text-[11px] font-medium outline-none focus:border-white/20"
         style={{ color: task.owner ? OWNER_META[task.owner].color : "#8B95A1" }}
       >
         <option value="" className="bg-card text-tsub">
@@ -74,7 +87,7 @@ export default function TaskRow({ task }: { task: Task }) {
       <button
         onClick={() => deleteTask(task.id)}
         title="Taak verwijderen"
-        className="shrink-0 rounded-md px-1.5 py-1 text-xs text-tdark opacity-0 transition hover:text-error group-hover:opacity-100"
+        className="shrink-0 rounded-md px-1 text-tdark opacity-0 transition hover:text-error group-hover:opacity-100"
       >
         ✕
       </button>

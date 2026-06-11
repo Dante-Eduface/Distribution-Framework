@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Werkbestand — Deploy Eduface app</title>
+<style>
+  :root {
+    --bg:#0B0F1A; --card:#141927; --item:#0F1320; --line:rgba(255,255,255,.06);
+    --tprimary:#E8EDF5; --tsub:#8B95A1; --tdark:#555E6E;
+    --green:#3DBB6B; --blue:#4A9EE0; --yellow:#F5A623; --orange:#E67E22;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--tprimary);
+    font-family:Inter,system-ui,-apple-system,sans-serif; line-height:1.5; padding:32px 16px; }
+  .wrap { max-width:780px; margin:0 auto; }
+  h1 { font-size:24px; margin:0 0 4px; }
+  .sub { color:var(--tsub); margin:0 0 24px; font-size:14px; }
+  .progress { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:24px; }
+  .pill { font-size:12px; padding:6px 12px; border-radius:999px; background:var(--item); border:1px solid var(--line); color:var(--tsub); }
+  .pill.done { background:rgba(61,187,107,.12); color:var(--green); border-color:transparent; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:20px; margin-bottom:16px; }
+  .card h2 { font-size:17px; margin:0 0 4px; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .badge { font-size:11px; padding:2px 8px; border-radius:999px; font-weight:600; }
+  .step1 { background:rgba(74,158,224,.15); color:var(--blue); }
+  .step2 { background:rgba(245,166,35,.15); color:var(--yellow); }
+  .card .desc { color:var(--tsub); font-size:13px; margin:0 0 14px; }
+  ul.steps { list-style:none; padding:0; margin:0 0 6px; }
+  ul.steps li { display:flex; gap:10px; align-items:flex-start; padding:6px 0; font-size:14px; }
+  ul.steps input[type=checkbox] { margin-top:3px; width:16px; height:16px; accent-color:var(--green); cursor:pointer; flex-shrink:0; }
+  ul.steps a { color:var(--blue); }
+  code { background:var(--item); padding:1px 6px; border-radius:5px; font-size:12px; color:var(--tprimary); font-family:ui-monospace,monospace; }
+  label.field { display:block; margin:12px 0; }
+  label.field span { display:block; font-size:12px; color:var(--tdark); margin-bottom:4px; text-transform:uppercase; letter-spacing:.04em; }
+  input.val { width:100%; background:var(--item); border:1px solid var(--line); border-radius:8px; color:var(--tprimary); padding:9px 11px; font-size:13px; font-family:ui-monospace,monospace; }
+  input.val:focus { outline:none; border-color:rgba(255,255,255,.2); }
+  .envrow { display:flex; gap:8px; align-items:center; background:var(--item); border:1px solid var(--line); border-radius:8px; padding:8px 10px; margin-bottom:8px; }
+  .envrow .kv { flex:1; font-family:ui-monospace,monospace; font-size:12px; word-break:break-all; }
+  .envrow .k { color:var(--blue); }
+  .envrow button, button.copy { background:var(--green); color:var(--bg); border:none; border-radius:7px; padding:6px 12px; font-size:13px; font-weight:600; cursor:pointer; font-family:inherit; white-space:nowrap; }
+  .envrow button:hover, button.copy:hover { opacity:.9; }
+  .note { font-size:13px; color:var(--tsub); }
+  .warn { color:var(--orange); font-weight:600; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Werkbestand — Deploy</h1>
+  <p class="sub">Code naar GitHub pushen en daarna live zetten op Vercel. Je invoer wordt lokaal bewaard.</p>
+
+  <div class="progress" id="progress">
+    <span class="pill" data-task="push">Stap 1 — Push naar GitHub</span>
+    <span class="pill" data-task="vercel">Stap 2 — Deploy op Vercel</span>
+  </div>
+
+  <!-- STAP 1: PUSH -->
+  <div class="card">
+    <h2>1. Push via VS Code <span class="badge step1">eerst</span></h2>
+    <p class="desc">Code is al gecommit en de remote is gekoppeld. Je hoeft alleen te pushen + in te loggen.</p>
+    <ul class="steps">
+      <li><input type="checkbox" data-task="push"> VS Code: <code>Cmd+O</code> → open map <code>~/Projects/eduface-app</code> (kies New Window)</li>
+      <li><input type="checkbox" data-task="push"> Open Source Control (takje-icoon links, of <code>Ctrl+Shift+G</code>)</li>
+      <li><input type="checkbox" data-task="push"> Klik <strong>Sync Changes</strong> / <strong>Push</strong> (knop met ↑)</li>
+      <li><input type="checkbox" data-task="push"> "Sign in to GitHub" → browser → autoriseer</li>
+      <li><input type="checkbox" data-task="push"> Check: <a href="https://github.com/Dante-Eduface/Distribution-Framework" target="_blank">repo-pagina</a> verversen → je ziet nu <code>src/</code>, <code>package.json</code> enz.</li>
+    </ul>
+  </div>
+
+  <!-- STAP 2: VERCEL -->
+  <div class="card">
+    <h2>2. Deploy op Vercel <span class="badge step2">na de push</span></h2>
+    <p class="desc">Pas doen als de code op GitHub staat.</p>
+    <ul class="steps">
+      <li><input type="checkbox" data-task="vercel"><a href="https://vercel.com/new" target="_blank">vercel.com/new</a> → Add New → Project → import <code>Distribution-Framework</code></li>
+      <li><input type="checkbox" data-task="vercel"> Project Name uniek maken: <code>eduface-distribution-framework</code></li>
+      <li><input type="checkbox" data-task="vercel"> Framework Preset = <strong>Next.js</strong> (moet automatisch, niet "Other")</li>
+      <li><input type="checkbox" data-task="vercel"> Environment Variables uitklappen en de 3 hieronder toevoegen</li>
+      <li><input type="checkbox" data-task="vercel"> Deploy klikken</li>
+    </ul>
+    <p class="note"><span class="warn">Let op:</span> staat de preset op "Other"? Dan is de code nog niet (goed) gepusht. Eerst stap 1 afmaken.</p>
+  </div>
+
+  <!-- ENV VARS -->
+  <div class="card">
+    <h2>Environment Variables voor Vercel</h2>
+    <p class="desc">Vul je keys in, dan kun je elke regel los kopiëren (naam + waarde) en in Vercel plakken.</p>
+
+    <label class="field"><span>anon / publishable key (sb_publishable_...)</span><input class="val" id="anon" placeholder="sb_publishable_..."></label>
+    <label class="field"><span>Todoist API token</span><input class="val" id="todoist" placeholder="..."></label>
+
+    <div id="envrows" style="margin-top:14px"></div>
+
+    <p class="note" style="margin-top:12px">Of in één keer voor je lokale <code>.env.local</code>:</p>
+    <button class="copy" id="copyEnv">Kopieer hele .env.local</button>
+  </div>
+</div>
+
+<script>
+  const KEY = "eduface-deploy-werkbestand";
+  const state = JSON.parse(localStorage.getItem(KEY) || "{}");
+  const save = () => localStorage.setItem(KEY, JSON.stringify(state));
+
+  const URL_VAL = "https://hcuzrfdsfsyoxfizljdz.supabase.co";
+
+  ["anon","todoist"].forEach(id => {
+    const el = document.getElementById(id);
+    if (state[id]) el.value = state[id];
+    el.addEventListener("input", () => { state[id] = el.value; save(); renderEnv(); });
+  });
+
+  let cbIndex = 0;
+  document.querySelectorAll('ul.steps input[type=checkbox]').forEach(cb => {
+    const key = "cb" + (cbIndex++);
+    if (state[key]) cb.checked = true;
+    cb.addEventListener("change", () => { state[key] = cb.checked; save(); renderProgress(); });
+    cb.dataset.key = key;
+  });
+
+  function renderProgress() {
+    document.querySelectorAll('.pill').forEach(pill => {
+      const task = pill.dataset.task;
+      const boxes = [...document.querySelectorAll('ul.steps input[type=checkbox][data-task="'+task+'"]')];
+      pill.classList.toggle("done", boxes.length>0 && boxes.every(b=>b.checked));
+    });
+  }
+
+  function copyText(txt, btn) {
+    navigator.clipboard.writeText(txt);
+    const t = btn.textContent; btn.textContent = "Gekopieerd ✓";
+    setTimeout(()=>btn.textContent=t, 1200);
+  }
+
+  function renderEnv() {
+    const vars = [
+      ["NEXT_PUBLIC_SUPABASE_URL", URL_VAL],
+      ["NEXT_PUBLIC_SUPABASE_ANON_KEY", state.anon || ""],
+      ["TODOIST_API_KEY", state.todoist || ""],
+    ];
+    const box = document.getElementById("envrows");
+    box.innerHTML = "";
+    vars.forEach(([k,v]) => {
+      const row = document.createElement("div");
+      row.className = "envrow";
+      const kv = document.createElement("div");
+      kv.className = "kv";
+      kv.innerHTML = '<span class="k">'+k+'</span> = ' + (v ? v : '<span style="color:var(--tdark)">(nog invullen)</span>');
+      const b = document.createElement("button");
+      b.textContent = "Kopieer";
+      b.onclick = () => copyText(k+"="+v, b);
+      row.appendChild(kv); row.appendChild(b);
+      box.appendChild(row);
+    });
+  }
+
+  document.getElementById("copyEnv").addEventListener("click", (e) => {
+    const txt = "NEXT_PUBLIC_SUPABASE_URL="+URL_VAL+"\n"+
+                "NEXT_PUBLIC_SUPABASE_ANON_KEY="+(state.anon||"")+"\n"+
+                "TODOIST_API_KEY="+(state.todoist||"");
+    copyText(txt, e.target);
+  });
+
+  renderProgress();
+  renderEnv();
+</script>
+</body>
+</html>

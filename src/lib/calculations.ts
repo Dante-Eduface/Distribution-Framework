@@ -124,3 +124,48 @@ export function calcCatMeta(category: Category): CategoryMeta {
 export function calcTotalBudget(categories: Category[]): number {
   return categories.reduce((sum, c) => sum + calcCatMeta(c).total, 0);
 }
+
+/** Eerste letter (hoofdletter) van een eigenaar, voor avatar-bubbels. */
+export function ownerInitial(owner: Exclude<Owner, null>): string {
+  return OWNER_META[owner].label.charAt(0).toUpperCase();
+}
+
+export interface TaskStats {
+  total: number;
+  done: number;
+  active: number; // eenmalig/wekelijks/maandelijks
+  byStatus: Record<TaskStatus, number>;
+}
+
+/** Telt taken van een categorie, totaal en per status. */
+export function catTaskStats(category: Category): TaskStats {
+  const byStatus = {
+    eenmalig: 0,
+    wekelijks: 0,
+    maandelijks: 0,
+    open: 0,
+    overleggen: 0,
+    klaar: 0,
+  } as Record<TaskStatus, number>;
+
+  for (const item of category.items ?? []) {
+    for (const task of item.tasks ?? []) {
+      byStatus[task.status]++;
+    }
+  }
+
+  const total = Object.values(byStatus).reduce((a, b) => a + b, 0);
+  const active = byStatus.eenmalig + byStatus.wekelijks + byStatus.maandelijks;
+  return { total, done: byStatus.klaar, active, byStatus };
+}
+
+/** Unieke eigenaars die voorkomen in de taken van een categorie. */
+export function catOwners(category: Category): Exclude<Owner, null>[] {
+  const set = new Set<Exclude<Owner, null>>();
+  for (const item of category.items ?? []) {
+    for (const task of item.tasks ?? []) {
+      if (task.owner) set.add(task.owner);
+    }
+  }
+  return OWNERS.filter((o) => set.has(o));
+}
