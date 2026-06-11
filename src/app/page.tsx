@@ -57,7 +57,7 @@ function Dashboard() {
     <div className="flex min-h-screen flex-col">
       <Header />
 
-      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 md:px-6">
+      <main className="relative z-10 mx-auto w-full max-w-7xl flex-1 px-4 py-6 md:px-6">
         {error && (
           <div className="mb-6 rounded-xl border border-error/40 bg-error/10 p-4 text-sm text-error">
             Fout bij laden: {error}
@@ -77,7 +77,7 @@ function Dashboard() {
               />
             )}
 
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
               {categories.map((c) => (
                 <CategoryCard
                   key={c.id}

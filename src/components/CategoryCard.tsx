@@ -10,6 +10,7 @@ import {
 } from "@/lib/calculations";
 import type { Category } from "@/lib/types";
 import OwnerAvatar from "./OwnerAvatar";
+import { IconChecklist, IconGrid, IconWallet } from "./icons";
 
 /** Slanke gesegmenteerde balk met de verdeling van taakstatussen. */
 function StatusBar({ category }: { category: Category }) {
@@ -47,81 +48,108 @@ export default function CategoryCard({
   const meta = calcCatMeta(category);
   const stats = catTaskStats(category);
   const owners = catOwners(category);
+  const selectedTools = category.tools.filter((t) => t.selected).length;
+  const preview = category.items
+    .map((i) => i.name)
+    .slice(0, 3)
+    .join(" · ");
 
   return (
     <button
       onClick={onClick}
-      className={`group relative flex flex-col gap-4 overflow-hidden rounded-2xl border bg-card p-5 text-left transition-all duration-200 hover:-translate-y-0.5 hover:bg-white/[0.03] ${
+      className={`group relative flex flex-col gap-4 overflow-hidden rounded-2xl border bg-card p-6 text-left shadow-lg shadow-black/20 transition-all duration-200 hover:-translate-y-1 hover:shadow-xl hover:shadow-black/40 ${
         active
-          ? "border-white/20 ring-1 ring-white/10"
-          : "border-line hover:border-white/15"
+          ? "border-white/25 ring-1 ring-white/10"
+          : "border-white/[0.07] hover:border-white/15"
       }`}
     >
-      {/* Accentstreep bovenaan in de categoriekleur */}
+      {/* Zachte gloed in de categoriekleur, sterker bij hover */}
       <span
-        className="absolute inset-x-0 top-0 h-1"
+        className="pointer-events-none absolute -right-10 -top-10 h-28 w-28 rounded-full opacity-20 blur-2xl transition-opacity duration-300 group-hover:opacity-40"
         style={{ backgroundColor: category.color }}
       />
 
-      {/* Kop */}
-      <div className="flex items-start gap-3">
+      {/* Tag-pills */}
+      <div className="flex flex-wrap items-center gap-2">
         <span
-          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-base font-bold text-bg shadow-sm"
-          style={{ backgroundColor: category.color }}
+          className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[12.5px] font-semibold"
+          style={{
+            color: category.color,
+            backgroundColor: `${category.color}1f`,
+          }}
         >
-          {category.id}
+          <span
+            className="flex h-5 w-5 items-center justify-center rounded-full text-[10px] font-bold text-bg"
+            style={{ backgroundColor: category.color }}
+          >
+            {category.id}
+          </span>
+          Categorie
         </span>
-        <div className="min-w-0 flex-1">
-          <h2 className="text-[15px] font-semibold leading-tight text-tprimary">
-            {category.label}
-          </h2>
-          <p className="mt-0.5 text-xs text-tsub">
-            {category.items.length} onderdelen · {stats.total} taken
+        <span
+          className="rounded-full px-3 py-1.5 text-[12.5px] font-semibold"
+          style={{
+            color: ITEM_STATUS_COLOR[meta.status],
+            backgroundColor: `${ITEM_STATUS_COLOR[meta.status]}1f`,
+          }}
+        >
+          {meta.status}
+        </span>
+      </div>
+
+      {/* Titel + preview */}
+      <div>
+        <h2 className="text-[21px] font-bold leading-snug text-tprimary">
+          {category.label}
+        </h2>
+        {preview && (
+          <p className="mt-1.5 line-clamp-2 text-[14px] leading-relaxed text-tsub">
+            {preview}
           </p>
-        </div>
+        )}
       </div>
 
       {/* Statusverdeling */}
-      <div className="flex flex-col gap-2">
-        <StatusBar category={category} />
-        <div className="flex items-center gap-1.5">
-          {meta.itemStatuses.map((s, i) => (
-            <span
-              key={i}
-              title={s}
-              className="h-2 w-2 rounded-full ring-1 ring-black/20"
-              style={{ backgroundColor: ITEM_STATUS_COLOR[s] }}
-            />
-          ))}
-        </div>
+      <StatusBar category={category} />
+
+      {/* Kosten-chip */}
+      <div className="flex items-center gap-2">
+        <span className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-item px-3 py-1.5 text-[13.5px] font-medium text-tprimary">
+          <IconWallet className="text-tsub" size={16} />€
+          {meta.total.toLocaleString("nl-NL")}
+          <span className="text-tdark">/mnd</span>
+        </span>
       </div>
 
-      {/* Voet */}
-      <div className="mt-auto flex items-center justify-between pt-1">
-        <div className="flex items-center gap-2">
-          <span
-            className="rounded-full px-2 py-0.5 text-[11px] font-medium"
-            style={{
-              color: ITEM_STATUS_COLOR[meta.status],
-              backgroundColor: `${ITEM_STATUS_COLOR[meta.status]}1A`,
-            }}
-          >
-            {meta.status}
-          </span>
-          <div className="flex -space-x-1">
-            {owners.map((o) => (
-              <OwnerAvatar key={o} owner={o} size={20} />
-            ))}
-          </div>
+      {/* Scheidingslijn */}
+      <div className="border-t border-line" />
+
+      {/* Voet: avatars + meta-tellers */}
+      <div className="flex items-center justify-between">
+        <div className="flex items-center">
+          {owners.length > 0 ? (
+            <div className="flex -space-x-2">
+              {owners.map((o) => (
+                <OwnerAvatar key={o} owner={o} size={30} ring />
+              ))}
+            </div>
+          ) : (
+            <span className="text-[12px] text-tdark">Geen eigenaar</span>
+          )}
         </div>
 
-        <div className="text-right">
-          <div className="text-sm font-semibold text-tprimary">
-            €{meta.total.toLocaleString("nl-NL")}
-          </div>
-          <div className="text-[10px] uppercase tracking-wide text-tdark">
-            per maand
-          </div>
+        <div className="flex items-center gap-4 text-[13.5px] text-tsub">
+          <span className="inline-flex items-center gap-1.5" title="Taken">
+            <IconChecklist className="text-tdark" size={16} />
+            {stats.total}
+          </span>
+          <span
+            className="inline-flex items-center gap-1.5"
+            title="Actieve tools"
+          >
+            <IconGrid className="text-tdark" size={16} />
+            {selectedTools}
+          </span>
         </div>
       </div>
     </button>

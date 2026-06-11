@@ -5,9 +5,11 @@ import type { Owner } from "@/lib/types";
 export default function OwnerAvatar({
   owner,
   size = 20,
+  ring = false,
 }: {
   owner: Exclude<Owner, null>;
   size?: number;
+  ring?: boolean;
 }) {
   const meta = OWNER_META[owner];
   return (
@@ -17,10 +19,12 @@ export default function OwnerAvatar({
       style={{
         width: size,
         height: size,
-        fontSize: size * 0.5,
+        fontSize: size * 0.46,
         color: meta.color,
-        backgroundColor: `${meta.color}22`,
-        border: `1px solid ${meta.color}55`,
+        backgroundColor: `${meta.color}26`,
+        boxShadow: ring
+          ? `0 0 0 2px var(--color-card), inset 0 0 0 1px ${meta.color}55`
+          : `inset 0 0 0 1px ${meta.color}55`,
       }}
     >
       {ownerInitial(owner)}
